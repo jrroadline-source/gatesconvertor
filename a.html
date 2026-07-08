@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Downloader - YouTube & TikTok</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .orb:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: #ff0050;
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: #00f2ea;
+            bottom: -150px;
+            right: -150px;
+            animation-delay: 2s;
+        }
+
+        .orb:nth-child(3) {
+            width: 300px;
+            height: 300px;
+            background: #ff0000;
+            top: 50%;
+            left: 50%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff0050, #00f2ea, #ff0000);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header p {
+            color: #888;
+            font-size: 1rem;
+        }
+
+        /* Supported platforms */
+        .platforms {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .platform-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .platform-badge:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .platform-badge.youtube {
+            color: #ff4444;
+        }
+
+        .platform-badge.tiktok {
+            color: #00f2ea;
+        }
+
+        .platform-badge svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Input area */
+        .input-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: border-color 0.3s;
+        }
+
+        .input-section:focus-within {
+            border-color: rgba(255, 0, 80, 0.5);
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #555;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #ff0050;
+            box-shadow: 0 0 20px rgba(255, 0, 80, 0.15);
+        }
+
+        .paste-btn {
+            padding: 15px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #aaa;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .paste-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Format selection */
+        .format-section {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .format-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            color: #888;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .format-btn:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #bbb;
+        }
+
+        .format-btn.active.video {
+            border-color: #ff0050;
+            background: rgba(255, 0, 80, 0.15);
+            color: #ff0050;
+            box-shadow: 0 0 20px rgba(255, 0, 80, 0.1);
+        }
+
+        .format-btn.active.audio {
+            border-color: #00f2ea;
+            background: rgba(0, 242, 234, 0.15);
+            color: #00f2ea;
+            box-shadow: 0 0 20px rgba(0, 242, 234, 0.1);
+        }
+
+        .format-icon {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        /* Quality selector */
+        .quality-section {
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .quality-section.show {
+            display: block;
+        }
+
+        .quality-label {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .quality-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .quality-opt {
+            padding: 8px 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            background: rgba(0,0,0,0.2);
+            color: #888;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .quality-opt:hover {
+            border-color: rgba(255,255,255,0.2);
+            color: #bbb;
+        }
+
+        .quality-opt.active {
+            border-color: #ff0050;
+            background: rgba(255,0,80,0.15);
+            color: #ff0050;
+        }
+
+        /* Download button */
+        .download-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff0050, #ff3366);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 0, 80, 0.3);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+
+        .download-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .download-btn .btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .download-btn .btn-loader {
+            display: none;
+        }
+
+        .download-btn.loading .btn-text {
+            display: none;
+        }
+
+        .download-btn.loading .btn-loader {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Status / Results */
+        .status-area {
+            margin-top: 25px;
+            display: none;
+        }
+
+        .status-area.show {
+            display: block;
+        }
+
+        .status-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .status-card.error {
+            border-color: rgba(255, 50, 50, 0.3);
+        }
+
+        .status-card.success {
+            border-color: rgba(0, 242, 234, 0.3);
+        }
+
+        .status-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .status-icon {
+            font-size: 1.5rem;
+        }
+
+        .status-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .status-card.error .status-title { color: #ff4444; }
+        .status-card.success .status-title { color: #00f2ea; }
+
+        .video-info {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .video-thumb {
+            width: 120px;
+            height: 68px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .video-details h3 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: #ddd;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-details p {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .download-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #00f2ea, #00b4d8);
+            color: #000;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .download-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 242, 234, 0.3);
+        }
+
+        .error-msg {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* History */
+        .history-section {
+            margin-top: 30px;
+        }
+
+        .history-title {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .clear-history {
+            font-size: 0.8rem;
+            color: #555;
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: color 0.3s;
+        }
+
+        .clear-history:hover {
+            color: #ff4444;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .history-item:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .history-platform {
+            font-size: 1.2rem;
+        }
+
+        .history-url {
+            flex: 1;
+            font-size: 0.85rem;
+            color: #888;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .history-time {
+            font-size: 0.75rem;
+            color: #555;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #444;
+            font-size: 0.8rem;
+        }
+
+        .footer a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .input-wrapper {
+                flex-direction: column;
+            }
+
+            .format-section {
+                flex-direction: row;
+            }
+
+            .video-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .quality-options {
+                justify-content: center;
+            }
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            padding: 12px 24px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 0.9rem;
+            z-index: 1000;
+            transition: transform 0.4s ease;
+            backdrop-filter: blur(20px);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* API selector */
+        .api-selector {
+            margin-bottom: 20px;
+        }
+
+        .api-selector label {
+            font-size: 0.85rem;
+            color: #666;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .api-selector select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            background: rgba(0,0,0,0.3);
+            color: #ccc;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .api-selector select:focus {
+            border-color: #ff0050;
+        }
+
+        .api-note {
+            margin-top: 15px;
+            padding: 12px 16px;
+            background: rgba(255, 200, 0, 0.08);
+            border: 1px solid rgba(255, 200, 0, 0.2);
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: #bba030;
+            line-height: 1.5;
+        }
+
+        .api-note strong {
+            color: #ddc040;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>⬇ Video Downloader</h1>
+            <p>Download videos & audio from your favorite platforms</p>
+        </div>
+
+        <div class="platforms">
+            <div class="platform-badge youtube">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                YouTube
+            </div>
+            <div class="platform-badge tiktok">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                </svg>
+                TikTok
+            </div>
+        </div>
+
+        <div class="input-section">
+            <div class="input-wrapper">
+                <input type="text" id="urlInput" placeholder="Paste YouTube or TikTok URL here..." autocomplete="off" spellcheck="false">
+                <button class="paste-btn" onclick="pasteFromClipboard()">📋 Paste</button>
+            </div>
+
+            <div class="format-section">
+                <button class="format-btn video active" id="formatVideo" onclick="setFormat('video')">
+                    <div class="format-icon">🎬</div>
+                    MP4 Video
+                </button>
+                <button class="format-btn audio" id="formatAudio" onclick="setFormat('audio')">
+                    <div class="format-icon">🎵</div>
+                    MP3 Audio
+                </button>
+            </div>
+
+            <div class="quality-section show" id="qualitySection">
+                <div class="quality-label">Video Quality</div>
+                <div class="quality-options">
+                    <div class="quality-opt" onclick="setQuality('360')">360p</div>
+                    <div class="quality-opt" onclick="setQuality('480')">480p</div>
+                    <div class="quality-opt active" onclick="setQuality('720')">720p</div>
+                    <div class="quality-opt" onclick="setQuality('1080')">1080p</div>
+                </div>
+            </div>
+
+            <div class="api-selector">
+                <label>Download Service</label>
+                <select id="apiSelect">
+                    <option value="cobalt">🔷 Cobalt (cobalt.tools) — Best Quality</option>
+                    <option value="allsave">🟢 AllSave API</option>
+                    <option value="manual">📋 Manual (opens helper site)</option>
+                </select>
+            </div>
+
+            <button class="download-btn" id="downloadBtn" onclick="startDownload()">
+                <span class="btn-text">⬇ Download</span>
+                <span class="btn-loader">
+                    <div class="spinner"></div>
+                    Processing...
+                </span>
+            </button>
+
+            <div class="api-note">
+                <strong>ℹ️ How it works:</strong> This tool uses third-party APIs to fetch download links.
+                If one service doesn't work, try switching to another. The <strong>Cobalt</strong> API generally works best and supports both platforms.
+            </div>
+        </div>
+
+        <div class="status-area" id="statusArea">
+            <div class="status-card" id="statusCard">
+                <div class="status-header">
+                    <span class="status-icon" id="statusIcon">✅</span>
+                    <span class="status-title" id="statusTitle">Ready to download!</span>
+                </div>
+                <div id="statusBody"></div>
+            </div>
+        </div>
+
+        <div class="history-section" id="historySection" style="display:none;">
+            <div class="history-title">
+                Recent Downloads
+                <button class="clear-history" onclick="clearHistory()">Clear All</button>
+            </div>
+            <div id="historyList"></div>
+        </div>
+
+        <div class="footer">
+            <p>⚠️ For personal use only. Respect copyright & creators' rights.</p>
+            <p style="margin-top:8px;">Uses <a href="https://cobalt.tools" target="_blank">cobalt.tools</a> & other free APIs</p>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // State
+        let currentFormat = 'video';
+        let currentQuality = '720';
+        let downloadHistory = JSON.parse(localStorage.getItem('dlHistory') || '[]');
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHistory();
+            document.getElementById('urlInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') startDownload();
+            });
+
+            // Auto-detect URL on paste
+            document.getElementById('urlInput').addEventListener('paste', () => {
+                setTimeout(detectPlatform, 100);
+            });
+        });
+
+        function setFormat(format) {
+            currentFormat = format;
+            document.getElementById('formatVideo').classList.toggle('active', format === 'video');
+            document.getElementById('formatAudio').classList.toggle('active', format === 'audio');
+            document.getElementById('qualitySection').classList.toggle('show', format === 'video');
+        }
+
+        function setQuality(q) {
+            currentQuality = q;
+            document.querySelectorAll('.quality-opt').forEach(el => {
+                el.classList.toggle('active', el.textContent.includes(q));
+            });
+        }
+
+        async function pasteFromClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('urlInput').value = text;
+                detectPlatform();
+                showToast('📋 Pasted from clipboard');
+            } catch (e) {
+                showToast('❌ Clipboard access denied');
+            }
+        }
+
+        function detectPlatform() {
+            const url = document.getElementById('urlInput').value.trim();
+            if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                showToast('🎬 YouTube link detected');
+            } else if (url.includes('tiktok.com') || url.includes('tiktok')) {
+                showToast('🎵 TikTok link detected');
+            }
+        }
+
+        function getPlatform(url) {
+            if (url.includes('youtube.com') || url.includes('youtu.be')) return 'youtube';
+            if (url.includes('tiktok.com') || url.includes('tiktok')) return 'tiktok';
+            return null;
+        }
+
+        function isValidUrl(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        async function startDownload() {
+            const url = document.getElementById('urlInput').value.trim();
+            const api = document.getElementById('apiSelect').value;
+            const btn = document.getElementById('downloadBtn');
+
+            // Validate
+            if (!url) {
+                showToast('❌ Please paste a URL');
+                return;
+            }
+
+            if (!isValidUrl(url)) {
+                showToast('❌ Invalid URL');
+                return;
+            }
+
+            const platform = getPlatform(url);
+            if (!platform) {
+                showError('Unsupported Platform', 'Only YouTube and TikTok links are supported. Please check your URL and try again.');
+                return;
+            }
+
+            // Start loading
+            btn.classList.add('loading');
+            btn.disabled = true;
+
+            try {
+                if (api === 'cobalt') {
+                    await downloadWithCobalt(url, platform);
+                } else if (api === 'allsave') {
+                    await downloadWithAllSave(url, platform);
+                } else if (api === 'manual') {
+                    openManualDownloader(url, platform);
+                }
+
+                // Add to history
+                addToHistory(url, platform);
+            } catch (error) {
+                showError('Download Failed', `${error.message || 'Something went wrong. Please try a different download service.'}`);
+            } finally {
+                btn.classList.remove('loading');
+                btn.disabled = false;
+            }
+        }
+
+        // ===== COBALT API =====
+        async function downloadWithCobalt(url, platform) {
+            const apiUrl = 'https://api.cobalt.tools/api/json';
+
+            const body = {
+                url: url,
+                vCodec: 'h264',
+                vQuality: currentQuality,
+                aFormat: 'mp3',
+                isAudioOnly: currentFormat === 'audio',
+                disableMetadata: false,
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Cobalt API returned status ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.status === 'error') {
+                    throw new Error(data.text || 'Cobalt API error');
+                }
+
+                if (data.status === 'redirect' || data.status === 'stream') {
+                    showSuccess('Download Ready!', data.url, platform);
+                    // Auto-open download
+                    window.open(data.url, '_blank');
+                } else if (data.status === 'picker') {
+                    // Multiple options (e.g., TikTok slideshow)
+                    const firstUrl = data.picker[0]?.url || data.audio;
+                    if (firstUrl) {
+                        showSuccess('Download Ready!', firstUrl, platform);
+                        window.open(firstUrl, '_blank');
+                    }
+                } else {
+                    throw new Error('Unexpected response from Cobalt');
+                }
+            } catch (fetchError) {
+                // If CORS or network error, fall back to opening cobalt.tools directly
+                console.warn('Cobalt API direct call failed, opening website:', fetchError);
+                const cobaltUrl = `https://cobalt.tools/?u=${encodeURIComponent(url)}`;
+                showSuccess(
+                    'Opening Cobalt...',
+                    cobaltUrl,
+                    platform,
+                    'Direct API call was blocked (CORS). Click below to open Cobalt website.'
+                );
+                window.open(cobaltUrl, '_blank');
+            }
+        }
+
+        // ===== ALLSAVE API =====
+        async function downloadWithAllSave(url, platform) {
+            // AllSave approach: use their website redirect
+            const allsaveUrl = `https://allsave.io/?url=${encodeURIComponent(url)}`;
+            showSuccess('Opening AllSave...', allsaveUrl, platform, 'You will be redirected to AllSave to complete your download.');
+            window.open(allsaveUrl, '_blank');
+        }
+
+        // ===== MANUAL =====
+        function openManualDownloader(url, platform) {
+            let helperUrl;
+            if (platform === 'youtube') {
+                if (currentFormat === 'audio') {
+                    helperUrl = `https://www.y2mate.com/youtube-mp3/${extractYouTubeId(url)}`;
+                } else {
+                    helperUrl = `https://www.y2mate.com/youtube/${extractYouTubeId(url)}`;
+                }
+            } else if (platform === 'tiktok') {
+                helperUrl = `https://snaptik.app`;
+            }
+
+            showSuccess('Opening Helper Site...', helperUrl, platform, 'Paste your link on the helper site to download.');
+            window.open(helperUrl, '_blank');
+        }
+
+        function extractYouTubeId(url) {
+            const regex = /(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+            const match = url.match(regex);
+            return match ? match[1] : '';
+        }
+
+        // ===== UI FUNCTIONS =====
+        function showSuccess(title, downloadUrl, platform, note = '') {
+            const area = document.getElementById('statusArea');
+            const card = document.getElementById('statusCard');
+            const icon = document.getElementById('statusIcon');
+            const titleEl = document.getElementById('statusTitle');
+            const body = document.getElementById('statusBody');
+
+            card.className = 'status-card success';
+            icon.textContent = '✅';
+            titleEl.textContent = title;
+
+            const platformEmoji = platform === 'youtube' ? '🎬' : '🎵';
+            const formatLabel = currentFormat === 'audio' ? 'MP3 Audio' : `MP4 Video (${currentQuality}p)`;
+
+            body.innerHTML = `
+                <div style="margin-bottom:12px; color:#888; font-size:0.85rem;">
+                    ${platformEmoji} ${platform.charAt(0).toUpperCase() + platform.slice(1)} • ${formatLabel}
+                    ${note ? `<br><span style="color:#bba030; margin-top:6px; display:block;">${note}</span>` : ''}
+                </div>
+                <a href="${downloadUrl}" target="_blank" class="download-link" rel="noopener noreferrer">
+                    ⬇ Open Download Link
+                </a>
+                <div style="margin-top:10px; font-size:0.75rem; color:#555; text-align:center;">
+                    If download doesn't start, click the button above
+                </div>
+            `;
+
+            area.classList.add('show');
+            area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function showError(title, message) {
+            const area = document.getElementById('statusArea');
+            const card = document.getElementById('statusCard');
+            const icon = document.getElementById('statusIcon');
+            const titleEl = document.getElementById('statusTitle');
+            const body = document.getElementById('statusBody');
+
+            card.className = 'status-card error';
+            icon.textContent = '❌';
+            titleEl.textContent = title;
+            body.innerHTML = `<p class="error-msg">${message}</p>`;
+
+            area.classList.add('show');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        // ===== HISTORY =====
+        function addToHistory(url, platform) {
+            const entry = {
+                url,
+                platform,
+                format: currentFormat,
+                time: new Date().toLocaleTimeString()
+            };
+            downloadHistory.unshift(entry);
+            if (downloadHistory.length > 10) downloadHistory.pop();
+            localStorage.setItem('dlHistory', JSON.stringify(downloadHistory));
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const section = document.getElementById('historySection');
+            const list = document.getElementById('historyList');
+
+            if (downloadHistory.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            section.style.display = 'block';
+            list.innerHTML = downloadHistory.map((item, i) => `
+                <div class="history-item" onclick="reuseHistoryItem(${i})">
+                    <span class="history-platform">${item.platform === 'youtube' ? '🎬' : '🎵'}</span>
+                    <span class="history-url">${item.url}</span>
+                    <span class="history-time">${item.format === 'audio' ? '🎵' : '🎬'} ${item.time}</span>
+                </div>
+            `).join('');
+        }
+
+        function reuseHistoryItem(index) {
+            const item = downloadHistory[index];
+            document.getElementById('urlInput').value = item.url;
+            setFormat(item.format);
+            showToast('📋 URL loaded from history');
+        }
+
+        function clearHistory() {
+            downloadHistory = [];
+            localStorage.removeItem('dlHistory');
+            renderHistory();
+            showToast('🗑️ History cleared');
+        }
+    </script>
+</body>
+</html>
