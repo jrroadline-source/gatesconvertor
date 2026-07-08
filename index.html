@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Andreas Fire & Rescue | Lakeway Roleplay</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader">
+            <i class="fas fa-fire-extinguisher"></i>
+            <p>SAN ANDREAS FIRE & RESCUE</p>
+            <div class="loader-bar"><div class="loader-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-fire"></i>
+                <div>
+                    <span class="logo-title">SA FIRE & RESCUE</span>
+                    <span class="logo-sub">Lakeway Roleplay</span>
+                </div>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#divisions">Divisions</a></li>
+                <li><a href="#ranks">Chain of Command</a></li>
+                <li><a href="#fleet">Fleet</a></li>
+                <li><a href="#requirements">Requirements</a></li>
+                <li><a href="#apply" class="nav-btn">Apply Now</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-shield-halved"></i>
+                <span>LAKEWAY ROLEPLAY</span>
+            </div>
+            <h1>SAN ANDREAS<br><span>FIRE & RESCUE</span></h1>
+            <p class="hero-tagline">Courage. Honor. Dedication.</p>
+            <p class="hero-desc">Protecting the citizens of San Andreas through fire suppression, emergency medical services, and rescue operations.</p>
+            <div class="hero-buttons">
+                <a href="#apply" class="btn btn-primary"><i class="fas fa-clipboard-list"></i> Apply Now</a>
+                <a href="#about" class="btn btn-secondary"><i class="fas fa-info-circle"></i> Learn More</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-target="150">0</span>+
+                    <span class="stat-label">Calls Responded</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="45">0</span>+
+                    <span class="stat-label">Active Members</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="8">0</span>
+                    <span class="stat-label">Stations</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="24">0</span>/7
+                    <span class="stat-label">Active Coverage</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner">
+        <div class="alert-content">
+            <i class="fas fa-bullhorn"></i>
+            <span><strong>NOW RECRUITING!</strong> San Andreas Fire & Rescue is actively looking for dedicated firefighters and paramedics. Applications are open!</span>
+            <a href="#apply">Apply Today <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-fire-flame-curved"></i> WHO WE ARE</span>
+                <h2>About <span>SAFR</span></h2>
+                <p>Serving and protecting the communities of San Andreas since day one.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>The San Andreas Fire & Rescue Department (SAFR) is the primary fire suppression, emergency medical services, and technical rescue agency serving the state of San Andreas within Lakeway Roleplay.</p>
+                    <p>Our department is committed to providing the highest level of emergency services through professionalism, training, and dedication to the roleplay community. We operate under realistic procedures modeled after real-world fire departments.</p>
+                    
+                    <div class="about-values">
+                        <div class="value">
+                            <div class="value-icon"><i class="fas fa-heart"></i></div>
+                            <div>
+                                <h4>Integrity</h4>
+                                <p>We uphold the highest standards of honesty and moral principles.</p>
+                            </div>
+                        </div>
+                        <div class="value">
+                            <div class="value-icon"><i class="fas fa-hands-helping"></i></div>
+                            <div>
+                                <h4>Service</h4>
+                                <p>Dedicated to serving our community with excellence and compassion.</p>
+                            </div>
+                        </div>
+                        <div class="value">
+                            <div class="value-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <div>
+                                <h4>Training</h4>
+                                <p>Continuous education and realistic training for all personnel.</p>
+                            </div>
+                        </div>
+                        <div class="value">
+                            <div class="value-icon"><i class="fas fa-users"></i></div>
+                            <div>
+                                <h4>Brotherhood</h4>
+                                <p>A family-oriented environment built on trust and teamwork.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-card">
+                        <div class="image-placeholder">
+                            <i class="fas fa-fire-extinguisher"></i>
+                            <span>SAFR DEPARTMENT</span>
+                        </div>
+                        <div class="image-overlay-badge">
+                            <span>Est. 2024</span>
+                        </div>
+                    </div>
+                    <div class="mini-cards">
+                        <div class="mini-card">
+                            <i class="fas fa-truck-moving"></i>
+                            <span>Fire Suppression</span>
+                        </div>
+                        <div class="mini-card">
+                            <i class="fas fa-ambulance"></i>
+                            <span>EMS Response</span>
+                        </div>
+                        <div class="mini-card">
+                            <i class="fas fa-helicopter"></i>
+                            <span>Air Rescue</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divisions Section -->
+    <section id="divisions" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-sitemap"></i> OUR DIVISIONS</span>
+                <h2>Specialized <span>Divisions</span></h2>
+                <p>Our department operates several specialized divisions to handle any emergency.</p>
+            </div>
+            <div class="divisions-grid">
+                <div class="division-card" data-aos="fade-up">
+                    <div class="division-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="division-number">01</div>
+                    <h3>Fire Suppression</h3>
+                    <p>Our core division responsible for structural firefighting, wildland fire operations, and fire prevention. Members are trained in advanced fire attack strategies and ventilation techniques.</p>
+                    <ul class="division-features">
+                        <li><i class="fas fa-check"></i> Structural Firefighting</li>
+                        <li><i class="fas fa-check"></i> Wildland Operations</li>
+                        <li><i class="fas fa-check"></i> Fire Prevention & Investigation</li>
+                        <li><i class="fas fa-check"></i> Hazmat Response</li>
+                    </ul>
+                </div>
+                <div class="division-card featured" data-aos="fade-up" data-delay="100">
+                    <div class="featured-badge">MOST ACTIVE</div>
+                    <div class="division-icon">
+                        <i class="fas fa-star-of-life"></i>
+                    </div>
+                    <div class="division-number">02</div>
+                    <h3>Emergency Medical Services</h3>
+                    <p>Providing pre-hospital emergency medical care to the citizens of San Andreas. Our EMS division operates ambulances and responds to medical emergencies across the state.</p>
+                    <ul class="division-features">
+                        <li><i class="fas fa-check"></i> Basic & Advanced Life Support</li>
+                        <li><i class="fas fa-check"></i> Patient Transport</li>
+                        <li><i class="fas fa-check"></i> Mass Casualty Incidents</li>
+                        <li><i class="fas fa-check"></i> Community Paramedicine</li>
+                    </ul>
+                </div>
+                <div class="division-card" data-aos="fade-up" data-delay="200">
+                    <div class="division-icon">
+                        <i class="fas fa-person-falling-burst"></i>
+                    </div>
+                    <div class="division-number">03</div>
+                    <h3>Search & Rescue</h3>
+                    <p>Specialized in technical rescue operations including water rescue, high-angle rescue, confined space rescue, and urban search and rescue (USAR) operations.</p>
+                    <ul class="division-features">
+                        <li><i class="fas fa-check"></i> Water Rescue</li>
+                        <li><i class="fas fa-check"></i> High-Angle Rescue</li>
+                        <li><i class="fas fa-check"></i> Vehicle Extrication</li>
+                        <li><i class="fas fa-check"></i> USAR Operations</li>
+                    </ul>
+                </div>
+                <div class="division-card" data-aos="fade-up" data-delay="300">
+                    <div class="division-icon">
+                        <i class="fas fa-helicopter"></i>
+                    </div>
+                    <div class="division-number">04</div>
+                    <h3>Air Operations</h3>
+                    <p>Our aviation unit provides aerial firefighting support, medical helicopter transport, and search and rescue operations from the sky.</p>
+                    <ul class="division-features">
+                        <li><i class="fas fa-check"></i> Aerial Firefighting</li>
+                        <li><i class="fas fa-check"></i> Medevac Transport</li>
+                        <li><i class="fas fa-check"></i> Aerial Search & Rescue</li>
+                        <li><i class="fas fa-check"></i> Reconnaissance</li>
+                    </ul>
+                </div>
+                <div class="division-card" data-aos="fade-up" data-delay="400">
+                    <div class="division-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="division-number">05</div>
+                    <h3>Training Academy</h3>
+                    <p>The SAFR Training Academy is responsible for all recruit training, continuing education, and specialized certifications for department personnel.</p>
+                    <ul class="division-features">
+                        <li><i class="fas fa-check"></i> Recruit Training Program</li>
+                        <li><i class="fas fa-check"></i> Advanced Certifications</li>
+                        <li><i class="fas fa-check"></i> Ongoing Education</li>
+                        <li><i class="fas fa-check"></i> Leadership Development</li>
+                    </ul>
+                </div>
+                <div class="division-card" data-aos="fade-up" data-delay="500">
+                    <div class="division-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <div class="division-number">06</div>
+                    <h3>Fire Marshal's Office</h3>
+                    <p>The Fire Marshal's Office handles fire investigation, code enforcement, public education, and community outreach programs throughout San Andreas.</p>
+                    <ul class="division-features">
+                        <li><i class="fas fa-check"></i> Fire Investigation</li>
+                        <li><i class="fas fa-check"></i> Code Enforcement</li>
+                        <li><i class="fas fa-check"></i> Public Education</li>
+                        <li><i class="fas fa-check"></i> Community Outreach</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chain of Command -->
+    <section id="ranks" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-ranking-star"></i> LEADERSHIP</span>
+                <h2>Chain of <span>Command</span></h2>
+                <p>Our department follows a structured chain of command to ensure efficient operations.</p>
+            </div>
+            
+            <div class="rank-categories">
+                <button class="rank-tab active" data-category="command">Command Staff</button>
+                <button class="rank-tab" data-category="officers">Company Officers</button>
+                <button class="rank-tab" data-category="line">Line Personnel</button>
+            </div>
+
+            <div class="ranks-container">
+                <!-- Command Staff -->
+                <div class="rank-category active" id="command">
+                    <div class="rank-card rank-chief">
+                        <div class="rank-badge">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="rank-info">
+                            <h3>Fire Chief</h3>
+                            <span class="rank-holder">Open / TBD</span>
+                            <p>The highest-ranking officer in the department. Responsible for overall department operations, policy, and administration.</p>
+                        </div>
+                        <div class="rank-color" style="background: linear-gradient(135deg, #FFD700, #FFA500);"></div>
+                    </div>
+                    <div class="rank-card rank-deputy">
+                        <div class="rank-badge">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="rank-info">
+                            <h3>Deputy Chief</h3>
+                            <span class="rank-holder">Open / TBD</span>
+                            <p>Second in command. Assists the Fire Chief in managing department operations and oversees division commanders.</p>
+                        </div>
+                        <div class="rank-color" style="background: linear-gradient(135deg, #C0C0C0, #A0A0A0);"></div>
+                    </div>
+                    <div class="rank-card">
+                        <div class="rank-badge">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="rank-info">
+                            <h3>Assistant Chief</h3>
+                            <span class="rank-holder">Open / TBD</span>
+                            <p>Oversees specific bureaus or divisions within the department. Reports directly to the Deputy Chief.</p>
+                        </div>
+                        <div class="rank-color" style="background: linear-gradient(135deg, #CD7F32, #B87333);"></div>
+                    </div>
+                    <div class="rank-card">
+                        <div class="rank-badge">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="rank-info">
+                            <h3>Battalion Chief</h3>
+                            <span class="rank-holder">Open / TBD</span>
+                            <p>Commands a battalion of multiple fire stations. Acts as incident commander on major emergencies.</p>
+                        </div>
+                        <div class="rank-color" style="background: linear-gradient(135deg, #DC143C, #B22222);"></div>
+                    </div>
+                </div>
+
+                <!-- Company Officers -->
+                <div class="rank-category" id="officers">
+                    <div class="rank-card">
+                        <div class="rank-badge">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="rank-info">
+                            <h3>Captain</h3>
+                            <p>Commands a fire company. Responsible for the personnel, equipment, and operations of their assigned station.</p>
+                        </div>
+                        <div class="rank-color" style="background: linear-gradient(135deg, #e74c3c, #c0392b);"></div>
+                    </div>
+                    <div class="rank-card">
+                        <div class="rank-badge">
+                            <i class="fas fa-chevron-up"></i>
+                            <i class="fas fa-chevron-up"></i>
+                        </div>
+                        <div class="rank-info">
+                            <h3>Lieutenant</h3>
+                            <p>Assists the Captain in managing company operations. Steps up as acting Captain when needed.</p>
+                        </div>
+                        <div class="rank-color" style="background: linear-gradient(135deg, #e67e22, #d35400);"></div>
+                    </div>
+                    <div class="rank-card">
+                        <div class="rank-badge">
+                            <i class="fas fa-chevron-up"></i>
+                        </div>
+                        <div class="rank-info">
+                            <h3>Engineer / Driver Operator</h3>
+                            <p>Responsible for operating and maintaining fire apparatus. Ensures proper water supply during operations.</p>
+                        </div>
+                        <div class="rank-color" style="background: linear-gradient(135deg, #f39c12, #e67e22);"></div>
+                    </div>
+                </div>
+
+                <!-- Line Personnel -->
+                <div class="rank-category" id="line">
+                    <div class="rank-card">
+                        <div class="rank-badge">
+                            <i class="fas fa-helmet-safety"></i>
+                        </div>
+                        <div class="rank-info">
+                            <h3>Senior Firefighter / Paramedic</h3>
+                            <p>Experienced firefighter with advanced medical certifications. Mentors newer members.</p>
+                        </div>
+                        <div class="rank-color" style="background: linear-gradient(135deg, #27ae60, #229954);"></div>
+                    </div>
+                    <div class="rank-card">
+                        <div class="rank-badge">
+                            <i class="fas fa-fire-extinguisher"></i>
+                        </div>
+                        <div class="rank-info">
+                            <h3>Firefighter / EMT</h3>
+                            <p>Standard line personnel. Responds to emergencies and performs firefighting and medical duties.</p>
+                        </div>
+                        <div class="rank-color" style="background: linear-gradient(135deg, #3498db, #2980b9);"></div>
+                    </div>
+                    <div class="rank-card">
+                        <div class="rank-badge">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="rank-info">
+                            <h3>Probationary Firefighter</h3>
+                            <p>New members in their probationary period. Currently undergoing field training and evaluation.</p>
+                        </div>
+                        <div class="rank-color" style="background: linear-gradient(135deg, #95a5a6, #7f8c8d);"></div>
+                    </div>
+                    <div class="rank-card">
+                        <div class="rank-badge">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="rank-info">
+                            <h3>Recruit / Cadet</h3>
+                            <p>Members currently in the academy. Learning basic firefighting and EMS skills.</p>
+                        </div>
+                        <div class="rank-color" style="background: linear-gradient(135deg, #bdc3c7, #a6acaf);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section id="fleet" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-truck-front"></i> OUR FLEET</span>
+                <h2>Apparatus & <span>Fleet</span></h2>
+                <p>Our department operates a modern fleet of fire apparatus and emergency vehicles.</p>
+            </div>
+            <div class="fleet-grid">
+                <div class="fleet-card">
+                    <div class="fleet-image">
+                        <i class="fas fa-truck-moving"></i>
+                    </div>
+                    <div class="fleet-info">
+                        <span class="fleet-type">Type 1</span>
+                        <h3>Engine Company</h3>
+                        <p>Primary response apparatus equipped with hose, water tank, pumps, and ground ladders for structural firefighting.</p>
+                        <div class="fleet-specs">
+                            <span><i class="fas fa-tint"></i> 500 Gal Tank</span>
+                            <span><i class="fas fa-users"></i> 4 Crew</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fleet-card">
+                    <div class="fleet-image">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="fleet-info">
+                        <span class="fleet-type">Aerial</span>
+                        <h3>Ladder / Truck Company</h3>
+                        <p>Aerial apparatus with an extended ladder for high-rise operations, ventilation, and above-ground rescue.</p>
+                        <div class="fleet-specs">
+                            <span><i class="fas fa-ruler-vertical"></i> 100ft Ladder</span>
+                            <span><i class="fas fa-users"></i> 4-6 Crew</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fleet-card">
+                    <div class="fleet-image">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div class="fleet-info">
+                        <span class="fleet-type">ALS/BLS</span>
+                        <h3>Rescue Ambulance</h3>
+                        <p>Advanced Life Support ambulance equipped for patient treatment and emergency transport to hospitals.</p>
+                        <div class="fleet-specs">
+                            <span><i class="fas fa-heartbeat"></i> ALS Equipped</span>
+                            <span><i class="fas fa-users"></i> 2 Crew</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fleet-card">
+                    <div class="fleet-image">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <div class="fleet-info">
+                        <span class="fleet-type">Command</span>
+                        <h3>Battalion Chief Unit</h3>
+                        <p>Command vehicle used by Battalion Chiefs for incident command, scene management, and administrative duties.</p>
+                        <div class="fleet-specs">
+                            <span><i class="fas fa-satellite-dish"></i> Command Post</span>
+                            <span><i class="fas fa-users"></i> 1-2 Crew</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fleet-card">
+                    <div class="fleet-image">
+                        <i class="fas fa-helicopter"></i>
+                    </div>
+                    <div class="fleet-info">
+                        <span class="fleet-type">Aviation</span>
+                        <h3>Air Rescue Helicopter</h3>
+                        <p>Multi-role helicopter for aerial firefighting, medevac transport, and search and rescue operations.</p>
+                        <div class="fleet-specs">
+                            <span><i class="fas fa-medkit"></i> Medevac Ready</span>
+                            <span><i class="fas fa-users"></i> 2-4 Crew</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fleet-card">
+                    <div class="fleet-image">
+                        <i class="fas fa-truck-pickup"></i>
+                    </div>
+                    <div class="fleet-info">
+                        <span class="fleet-type">Wildland</span>
+                        <h3>Brush Engine</h3>
+                        <p>Off-road capable apparatus designed for wildland firefighting and brush fire suppression operations.</p>
+                        <div class="fleet-specs">
+                            <span><i class="fas fa-mountain"></i> Off-Road</span>
+                            <span><i class="fas fa-users"></i> 2-3 Crew</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requirements Section -->
+    <section id="requirements" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-clipboard-check"></i> JOIN US</span>
+                <h2>Requirements & <span>Expectations</span></h2>
+                <p>What it takes to join the San Andreas Fire & Rescue family.</p>
+            </div>
+            <div class="requirements-grid">
+                <div class="req-column">
+                    <div class="req-header">
+                        <i class="fas fa-file-circle-check"></i>
+                        <h3>Basic Requirements</h3>
+                    </div>
+                    <ul class="req-list">
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <div>
+                                <strong>Minimum Age</strong>
+                                <p>Must be at least 16 years of age</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <div>
+                                <strong>Discord Membership</strong>
+                                <p>Must be a member of the Lakeway Roleplay Discord server</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <div>
+                                <strong>Working Microphone</strong>
+                                <p>A clear, functional microphone is required for all operations</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <div>
+                                <strong>FiveM & GTA V</strong>
+                                <p>Must own GTA V and have FiveM installed and working</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <div>
+                                <strong>No Active Bans</strong>
+                                <p>Must not have any active bans in Lakeway Roleplay</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="req-column">
+                    <div class="req-header">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>Expectations</h3>
+                    </div>
+                    <ul class="req-list">
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <div>
+                                <strong>Activity Requirement</strong>
+                                <p>Minimum of 2-3 patrols per week to maintain active status</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <div>
+                                <strong>Professional Conduct</strong>
+                                <p>Maintain a professional and respectful attitude at all times</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <div>
+                                <strong>Realistic Roleplay</strong>
+                                <p>Commitment to realistic and high-quality fire/EMS roleplay</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <div>
+                                <strong>Training Attendance</strong>
+                                <p>Attend mandatory training sessions and academy classes</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-circle-check"></i>
+                            <div>
+                                <strong>Chain of Command</strong>
+                                <p>Respect and follow the department's chain of command</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="req-column">
+                    <div class="req-header process">
+                        <i class="fas fa-route"></i>
+                        <h3>Hiring Process</h3>
+                    </div>
+                    <div class="process-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-info">
+                                <strong>Submit Application</strong>
+                                <p>Fill out the application form completely and accurately</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-info">
+                                <strong>Application Review</strong>
+                                <p>Command staff reviews your application (24-72 hours)</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-info">
+                                <strong>Interview</strong>
+                                <p>Complete a voice interview with a department recruiter</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-info">
+                                <strong>Academy Training</strong>
+                                <p>Complete the SAFR Academy training program</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-info">
+                                <strong>Field Training</strong>
+                                <p>Ride along with experienced personnel as a probationary member</p>
+                            </div>
+                        </div>
+                        <div class="step active-step">
+                            <div class="step-number"><i class="fas fa-flag-checkered"></i></div>
+                            <div class="step-info">
+                                <strong>Full Deployment</strong>
+                                <p>Congratulations! You're now a full member of SAFR</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Section -->
+    <section id="apply" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-pen-to-square"></i> APPLICATION</span>
+                <h2>Apply <span>Now</span></h2>
+                <p>Ready to serve? Fill out the application below to begin your journey with SAFR.</p>
+            </div>
+            <div class="application-wrapper">
+                <div class="app-sidebar">
+                    <div class="app-info-card">
+                        <i class="fas fa-info-circle"></i>
+                        <h4>Before You Apply</h4>
+                        <p>Please make sure you meet all the basic requirements listed above before submitting your application.</p>
+                    </div>
+                    <div class="app-info-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>Response Time</h4>
+                        <p>Applications are typically reviewed within 24-72 hours. You will be contacted via Discord.</p>
+                    </div>
+                    <div class="app-info-card">
+                        <i class="fas fa-question-circle"></i>
+                        <h4>Need Help?</h4>
+                        <p>If you have questions, open a ticket in our Discord server or contact a recruiter.</p>
+                    </div>
+                    <div class="discord-link">
+                        <i class="fab fa-discord"></i>
+                        <div>
+                            <span>Join Our Discord</span>
+                            <a href="#" target="_blank">discord.gg/lakewayrp</a>
+                        </div>
+                    </div>
+                </div>
+                <form class="application-form" id="applicationForm">
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="realName">Real First Name <span>*</span></label>
+                                <input type="text" id="realName" required placeholder="Your first name">
+                            </div>
+                            <div class="form-group">
+                                <label for="age">Age <span>*</span></label>
+                                <input type="number" id="age" required placeholder="Your age" min="16">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="discord">Discord Username <span>*</span></label>
+                                <input type="text" id="discord" required placeholder="username#0000">
+                            </div>
+                            <div class="form-group">
+                                <label for="timezone">Timezone <span>*</span></label>
+                                <select id="timezone" required>
+                                    <option value="">Select timezone...</option>
+                                    <option value="EST">Eastern (EST/EDT)</option>
+                                    <option value="CST">Central (CST/CDT)</option>
+                                    <option value="MST">Mountain (MST/MDT)</option>
+                                    <option value="PST">Pacific (PST/PDT)</option>
+                                    <option value="GMT">GMT / UTC</option>
+                                    <option value="OTHER">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-gamepad"></i> Roleplay Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="characterName">Character Name <span>*</span></label>
+                                <input type="text" id="characterName" required placeholder="In-game character name">
+                            </div>
+                            <div class="form-group">
+                                <label for="rpExperience">Roleplay Experience <span>*</span></label>
+                                <select id="rpExperience" required>
+                                    <option value="">Select experience...</option>
+                                    <option value="none">No experience</option>
+                                    <option value="beginner">Less than 6 months</option>
+                                    <option value="intermediate">6 months - 1 year</option>
+                                    <option value="experienced">1-2 years</option>
+                                    <option value="veteran">2+ years</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fireExperience">Fire/EMS RP Experience <span>*</span></label>
+                                <select id="fireExperience" required>
+                                    <option value="">Select experience...</option>
+                                    <option value="none">No experience</option>
+                                    <option value="some">Some experience</option>
+                                    <option value="moderate">Moderate experience</option>
+                                    <option value="extensive">Extensive experience</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="division">Preferred Division <span>*</span></label>
+                                <select id="division" required>
+                                    <option value="">Select division...</option>
+                                    <option value="fire">Fire Suppression</option>
+                                    <option value="ems">Emergency Medical Services</option>
+                                    <option value="both">Both Fire & EMS</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group full">
+                            <label for="availability">Weekly Availability <span>*</span></label>
+                            <input type="text" id="availability" required placeholder="e.g., Mon-Fri evenings, Weekends all day">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-pen-fancy"></i> Written Responses</h3>
+                        <div class="form-group full">
+                            <label for="whyJoin">Why do you want to join SAFR? <span>*</span></label>
+                            <textarea id="whyJoin" required rows="4" placeholder="Tell us why you want to be part of San Andreas Fire & Rescue..."></textarea>
+                        </div>
+                        <div class="form-group full">
+                            <label for="scenario">Roleplay Scenario: You arrive on scene of a multi-vehicle accident with one car on fire and multiple injured civilians. Describe your actions. <span>*</span></label>
+                            <textarea id="scenario" required rows="4" placeholder="Describe how you would handle this scenario..."></textarea>
+                        </div>
+                        <div class="form-group full">
+                            <label for="additional">Anything else you'd like us to know?</label>
+                            <textarea id="additional" rows="3" placeholder="Any additional information..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-agreement">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="agreement" required>
+                                <span class="checkmark"></span>
+                                <span>I confirm that all information provided is accurate and I agree to follow all SAFR and Lakeway Roleplay rules and regulations. <span class="required">*</span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit">
+                        <i class="fas fa-paper-plane"></i> Submit Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <div class="footer-logo">
+                            <i class="fas fa-fire"></i>
+                            <div>
+                                <h3>SA Fire & Rescue</h3>
+                                <span>Lakeway Roleplay</span>
+                            </div>
+                        </div>
+                        <p>Protecting the citizens of San Andreas through professional fire suppression, emergency medical services, and technical rescue operations.</p>
+                        <div class="footer-socials">
+                            <a href="#"><i class="fab fa-discord"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                            <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                            <li><a href="#divisions"><i class="fas fa-chevron-right"></i> Divisions</a></li>
+                            <li><a href="#ranks"><i class="fas fa-chevron-right"></i> Chain of Command</a></li>
+                            <li><a href="#fleet"><i class="fas fa-chevron-right"></i> Fleet</a></li>
+                            <li><a href="#apply"><i class="fas fa-chevron-right"></i> Apply Now</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Divisions</h4>
+                        <ul>
+                            <li><a href="#divisions"><i class="fas fa-chevron-right"></i> Fire Suppression</a></li>
+                            <li><a href="#divisions"><i class="fas fa-chevron-right"></i> Emergency Medical Services</a></li>
+                            <li><a href="#divisions"><i class="fas fa-chevron-right"></i> Search & Rescue</a></li>
+                            <li><a href="#divisions"><i class="fas fa-chevron-right"></i> Air Operations</a></li>
+                            <li><a href="#divisions"><i class="fas fa-chevron-right"></i> Training Academy</a></li>
+                            <li><a href="#divisions"><i class="fas fa-chevron-right"></i> Fire Marshal's Office</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Emergency Contacts</h4>
+                        <div class="footer-contacts">
+                            <div class="contact-item">
+                                <i class="fas fa-phone-volume"></i>
+                                <div>
+                                    <span>Emergency</span>
+                                    <strong>911</strong>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fab fa-discord"></i>
+                                <div>
+                                    <span>Discord</span>
+                                    <strong>discord.gg/lwrp</strong>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-ticket"></i>
+                                <div>
+                                    <span>Support</span>
+                                    <strong>Open a Ticket</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 San Andreas Fire & Rescue — Lakeway Roleplay. All rights reserved.</p>
+                <p>This is a fictional roleplay department for FiveM. Not affiliated with any real emergency services.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
